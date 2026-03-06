@@ -1,0 +1,22 @@
+{
+  "name": "Love Hub",
+  "short_name": "Love Hub",
+  "description": "O app do nosso amor 💕",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#fdf6f8",
+  "theme_color": "#ff4d6d",
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

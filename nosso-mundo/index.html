@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="theme-color" content="#ff4d6d">
+    <title>Love Hub 💕</title>
+    
+    <link rel="manifest" href="manifest.json">
+    
+    <script src="https://unpkg.com/peerjs@1.5.2/dist/peerjs.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Fredoka+One&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <div id="login">
+        <div class="lb">💝</div>
+        <h1 class="lh">Love Hub</h1>
+        <p class="ls">O app do nosso amor 🌸</p>
+        <button class="rbtn rp" onclick="App.init('P')">
+            <span class="ri">👑</span><span class="rl">Sou a Princesa</span><span class="ra">›</span>
+        </button>
+        <button class="rbtn rt" onclick="App.init('T')">
+            <span class="ri">🐢</span><span class="rl">Sou a Tartaruga</span><span class="ra">›</span>
+        </button>
+    </div>
+
+    <div id="app">
+        <div class="topbar">
+            <div class="tav" id="tav">💕</div>
+            <div class="tinf">
+                <div class="tnm" id="tnm">Love Hub</div>
+                <div class="tst" id="tst">⚡ Desconectado</div>
+            </div>
+            <button class="tcon" onclick="App.openC()">🔗 Conectar</button>
+        </div>
+
+        <div class="tabs">
+            <button class="tab active" onclick="UI.goTab('chat')" id="tab-chat"><span class="ti">💬</span>Chat<span class="nbd" id="cbd">0</span></button>
+            <button class="tab" onclick="UI.goTab('games')" id="tab-games"><span class="ti">🎮</span>Jogos</button>
+            <button class="tab" onclick="UI.goTab('mood')" id="tab-mood"><span class="ti">🌈</span>Humor</button>
+            <button class="tab" onclick="UI.goTab('score')" id="tab-score"><span class="ti">🏆</span>Placar</button>
+        </div>
+
+        <div class="page active" id="page-chat">
+            <div class="card">
+                <div class="cbody">
+                    <div class="cmsgs" id="cmsgs"><div class="empt"><span class="ei">💌</span>Conecte e mande um beijo!</div></div>
+                    <div id="tyind"></div>
+                    <div class="qr">
+                        <button class="qrb" onclick="Chat.sq('❤️')">❤️</button>
+                        <button class="qrb" onclick="Chat.sq('😘')">😘</button>
+                        <button class="qrb" onclick="Chat.sq('🥰')">🥰</button>
+                        <button class="qrb" onclick="Chat.sq('😂')">😂</button>
+                        <button class="qrb" onclick="Chat.sq('😴')">😴</button>
+                        <button class="qrb" onclick="Chat.sq('🙈')">🙈</button>
+                        <button class="qrb" onclick="Chat.sq('🔥')">🔥</button>
+                        <button class="qrb" onclick="Chat.sq('✨')">✨</button>
+                        <button class="qrb" onclick="Chat.sq('🐢')">🐢</button>
+                        <button class="qrb" onclick="Chat.sq('👑')">👑</button>
+                    </div>
+                    <div class="cbar">
+                        <input type="text" id="cin" placeholder="Mensagem..." maxlength="300" onkeydown="if(event.key==='Enter')Chat.sm()" oninput="Chat.st2()">
+                        <button class="bsend" onclick="Chat.sm()">➤</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="page" id="page-games">
+            <div class="gview active" id="gv-hub">
+                <div class="slbl">Escolha um jogo</div>
+                <div class="game-grid">
+                    <div class="game-card" onclick="UI.openGame('sync')"><div class="gc-ico">💓</div><div class="gc-nm">Sincronia</div><div class="gc-sub">Toque físico virtual</div><div class="gc-badge" style="background:#a855f7;">PREMIUM</div></div>
+                    <div class="game-card" onclick="UI.openGame('clickwar')"><div class="gc-ico">⚡</div><div class="gc-nm">Batalha Cliques</div><div class="gc-sub">Reflexo puro</div></div>
+                    <div class="game-card" onclick="UI.openGame('forca')"><div class="gc-ico">🔤</div><div class="gc-nm">Forca do Casal</div><div class="gc-sub">Adivinhe a palavra</div></div>
+                    <div class="game-card" onclick="UI.openGame('lousa')"><div class="gc-ico">🎨</div><div class="gc-nm">Lousa Mágica</div><div class="gc-sub">Desenhem juntos</div></div>
+                    <div class="game-card" onclick="UI.openGame('velha')"><div class="gc-ico">🎯</div><div class="gc-nm">Jogo da Velha</div><div class="gc-sub">2 jogadores</div></div>
+                    <div class="game-card" onclick="UI.openGame('snake')"><div class="gc-ico">🐍</div><div class="gc-nm">Snake Battle</div><div class="gc-sub">Pontuação ao vivo</div></div>
+                    <div class="game-card" onclick="UI.openGame('memoria')"><div class="gc-ico">🃏</div><div class="gc-nm">Memória</div><div class="gc-sub">Encontre os pares</div></div>
+                    <div class="game-card" onclick="UI.openGame('quiz')"><div class="gc-ico">💝</div><div class="gc-nm">Quiz do Amor</div><div class="gc-sub">Me conhece bem?</div></div>
+                    <div class="game-card" onclick="UI.openGame('ns')"><div class="gc-ico">🔢</div><div class="gc-nm">Número Secreto</div><div class="gc-sub">Adivinhe o número</div></div>
+                    <div class="game-card" onclick="UI.openGame('ppt')"><div class="gc-ico">✊</div><div class="gc-nm">Pedra Papel Tesoura</div><div class="gc-sub">Melhor de 5</div></div>
+                </div>
+            </div>
+
+            <div class="gview" id="gv-sync">
+                <div class="gv-header"><button class="gv-back" onclick="UI.closeGame()">← Voltar</button><span class="gv-title">💓 Sincronia</span></div>
+                <div class="card" style="padding:0; border:none; box-shadow:none; background:transparent;"><div class="cbody" style="padding:0;">
+                    <div class="sync-arena" id="sync-arena">
+                        <div class="sync-hint" id="sync-hint">Pressione e segure a impressão digital</div>
+                        <button class="sync-btn" id="sync-btn" 
+                            onpointerdown="Sync.touchStart(event)" 
+                            onpointerup="Sync.touchEnd(event)" 
+                            onpointerleave="Sync.touchEnd(event)" 
+                            onpointercancel="Sync.touchEnd(event)"
+                            oncontextmenu="return false;">
+                            <div class="sync-finger">👆</div>
+                        </button>
+                        <div class="sync-status" id="sync-status">Aguardando o amor...</div>
+                    </div>
+                </div></div>
+            </div>
+
+            <div class="gview" id="gv-clickwar">
+                <div class="gv-header"><button class="gv-back" onclick="UI.closeGame()">← Voltar</button><span class="gv-title">⚡ Batalha de Cliques</span></div>
+                <div class="card"><div class="cbody" style="text-align: center;">
+                    <div id="cw-setup">
+                        <div style="font-size:.85rem;font-weight:700;color:var(--sub);margin-bottom:12px;">Vocês têm 10 segundos. Quem clicar mais vezes vence!</div>
+                        <button class="btnp" style="width:100%;height:50px;border-radius:14px;" onclick="ClickWar.invite()">Desafiar Amor ⚔️</button>
+                        <div id="cw-wait" style="display:none; margin-top:10px; font-weight:800; color:var(--accent);">Aguardando aceite... ⏳</div>
+                        <button class="btnp" id="cw-accept" style="display:none; width:100%; height:50px; border-radius:14px; background:linear-gradient(135deg,var(--g),var(--g2)); box-shadow:0 4px 0 #007a54;" onclick="ClickWar.accept()">Aceitar Desafio! 🔥</button>
+                    </div>
+                    <div id="cw-game" style="display:none;">
+                        <div id="cw-timer" style="font-size:3.5rem; font-family:'Fredoka One',cursive; color:var(--accent); margin-bottom:5px; transition: color 0.3s;">10.0</div>
+                        <div class="cw-arena" style="display:flex; justify-content:space-between; gap:10px; margin-bottom:15px;">
+                            <div style="flex:1; background:var(--a3); border:2px solid var(--accent); border-radius:16px; padding:15px;">
+                                <div style="font-size:2rem;" id="cw-my-sym">👑</div><div style="font-size:2.8rem; font-weight:900; line-height:1;" id="cw-my-score">0</div><div style="font-size:.7rem; font-weight:bold; color:var(--sub);">VOCÊ</div>
+                            </div>
+                            <div style="flex:1; background:#fafafa; border:2px dashed var(--border); border-radius:16px; padding:15px;">
+                                <div style="font-size:2rem;" id="cw-peer-sym">🐢</div><div style="font-size:2.8rem; font-weight:900; line-height:1; color:var(--sub);" id="cw-peer-score">0</div><div style="font-size:.7rem; font-weight:bold; color:var(--sub);">AMOR</div>
+                            </div>
+                        </div>
+                        <button id="cw-btn" class="cw-btn-mash" onpointerdown="ClickWar.click(event)" disabled>Aguarde...</button>
+                    </div>
+                    <div id="cw-result" style="display:none; margin-top:15px;">
+                        <div id="cw-winner-text" style="font-size:1.5rem; font-weight:900; margin-bottom:10px;"></div><button class="btnr" onclick="ClickWar.reset()">🔄 Jogar Novamente</button>
+                    </div>
+                </div></div>
+            </div>
+
+            <div class="gview" id="gv-forca">
+                <div class="gv-header"><button class="gv-back" onclick="UI.closeGame()">← Voltar</button><span class="gv-title">🔤 Forca do Casal</span></div>
+                <div class="card"><div class="cbody">
+                    <div id="forca-setup">
+                        <div style="font-size:.85rem;font-weight:700;color:var(--sub);margin-bottom:12px;text-align:center;">Crie um desafio para o seu amor!</div>
+                        <input type="text" id="forca-word-in" placeholder="PALAVRA SECRETA" maxlength="15" style="width:100%;text-transform:uppercase;text-align:center;font-family:'Fredoka One',cursive;font-size:1.4rem;padding:16px;margin-bottom:10px;">
+                        <input type="text" id="forca-hint-in" placeholder="Dica (ex: Nome do nosso filme favorito)" maxlength="30" style="width:100%;text-align:center;margin-bottom:15px;font-size:.9rem;">
+                        <button class="btnp" style="width:100%;height:50px;border-radius:14px;" onclick="Forca.sendWord()">Enviar Desafio 💌</button>
+                    </div>
+                    <div id="forca-game" style="display:none; text-align:center;">
+                        <div id="forca-status" style="font-weight:800;font-size:1.1rem;margin-bottom:4px;">Aguardando o amor...</div>
+                        <div id="forca-hint-display" style="font-size:.85rem;color:var(--sub);margin-bottom:15px;min-height:20px;"></div>
+                        <div id="forca-lives" style="font-size:1.8rem; margin-bottom:15px; letter-spacing:3px;">❤️❤️❤️❤️❤️❤️</div>
+                        <div id="forca-word-display" style="font-size:2.2rem;font-family:'Fredoka One',cursive;letter-spacing:6px;margin-bottom:20px;word-break:break-all;color:var(--accent);">_ _ _ _</div>
+                        <div id="forca-keyboard" class="forca-kb"></div><button class="btnr" id="forca-btn-reset" onclick="Forca.resetReq()" style="display:none;">🔄 Novo Desafio</button>
+                    </div>
+                </div></div>
+            </div>
+
+            <div class="gview" id="gv-lousa">
+                <div class="gv-header"><button class="gv-back" onclick="UI.closeGame()">← Voltar</button><span class="gv-title">🎨 Lousa Mágica</span></div>
+                <div class="card"><div class="cbody">
+                    <div class="lousa-tools">
+                        <div class="colors">
+                            <button class="lcolor" style="background:#1e1025" onclick="Lousa.setColor('#1e1025')"></button><button class="lcolor" style="background:#ff4d6d" onclick="Lousa.setColor('#ff4d6d')"></button><button class="lcolor" style="background:#00b37e" onclick="Lousa.setColor('#00b37e')"></button><button class="lcolor" style="background:#3b82f6" onclick="Lousa.setColor('#3b82f6')"></button><button class="lcolor" style="background:#a855f7" onclick="Lousa.setColor('#a855f7')"></button><button class="lcolor" style="background:#ffffff; border: 2px solid #fde8ed" onclick="Lousa.setColor('#ffffff')">🧽</button>
+                        </div>
+                        <button class="btnr" style="width: auto; margin:0; padding: 6px 12px; font-size: 0.7rem;" onclick="Lousa.clear(true)">🗑️ Limpar</button>
+                    </div>
+                    <div class="cwrap" style="touch-action: none; border-radius: 18px; border: 2px solid var(--border); overflow: hidden;"><canvas id="lousa-cvs" width="300" height="300" style="background:#fff; display: block; cursor:crosshair;"></canvas></div>
+                </div></div>
+            </div>
+
+            <div class="gview" id="gv-velha"><div class="gv-header"><button class="gv-back" onclick="UI.closeGame()">← Voltar</button><span class="gv-title">🎯 Jogo da Velha</span></div><div class="card"><div class="cbody"><div class="vh-hd"><div class="vhp" id="vhp-p"><div class="vhs">👑</div><div class="vhn">PRINCESA</div><div class="vhpts" id="vs-p">0</div></div><div class="vhp" id="vhp-t"><div class="vhs">🐢</div><div class="vhn">TARTARUGA</div><div class="vhpts" id="vs-t">0</div></div></div><div class="vst" id="vst">Aguardando...</div><div class="vgrid"><div class="vc" onclick="Velha.vp(0)"></div><div class="vc" onclick="Velha.vp(1)"></div><div class="vc" onclick="Velha.vp(2)"></div><div class="vc" onclick="Velha.vp(3)"></div><div class="vc" onclick="Velha.vp(4)"></div><div class="vc" onclick="Velha.vp(5)"></div><div class="vc" onclick="Velha.vp(6)"></div><div class="vc" onclick="Velha.vp(7)"></div><div class="vc" onclick="Velha.vp(8)"></div></div><button class="btnr" onclick="Velha.vreset(true)">🔄 Reiniciar partida</button></div></div></div>
+            
+            <div class="gview" id="gv-snake"><div class="gv-header"><button class="gv-back" onclick="UI.closeGame()">← Voltar</button><span class="gv-title">🐍 Snake Battle</span></div><div class="card"><div class="cbody"><div class="sscores"><div class="ssc sp"><div class="ssl">👑 PRINCESA</div><div class="ssv" id="s-p">0</div></div><div class="ssc st"><div class="ssl">🐢 TARTARUGA</div><div class="ssv" id="s-t">0</div></div></div><div class="cwrap"><canvas id="sc" width="300" height="300"></canvas><div id="sov"><div class="oe">🐍</div><div class="ot">Snake Battle</div><div class="os">Toque em JOGAR</div></div></div><p class="shi">👆 Deslize na tela ou use os botões</p><div class="dpad"><div></div><button class="dbtn" ontouchstart="Snake.sd('UP')" onmousedown="Snake.sd('UP')">▲</button><div></div><button class="dbtn" ontouchstart="Snake.sd('LEFT')" onmousedown="Snake.sd('LEFT')">◀</button><div class="dbtn dc">●</div><button class="dbtn" ontouchstart="Snake.sd('RIGHT')" onmousedown="Snake.sd('RIGHT')">▶</button><div></div><button class="dbtn" ontouchstart="Snake.sd('DOWN')" onmousedown="Snake.sd('DOWN')">▼</button><div></div></div><button class="bplay" onclick="Snake.start()">🎮 JOGAR AGORA</button></div></div></div>
+            
+            <div class="gview" id="gv-memoria"><div class="gv-header"><button class="gv-back" onclick="UI.closeGame()">← Voltar</button><span class="gv-title">🃏 Jogo da Memória</span></div><div class="card"><div class="cbody"><div class="mem-info"><div class="mem-stat"><div class="mem-sv" id="mem-moves">0</div><div class="mem-sl">Tentativas</div></div><div class="mem-stat"><div class="mem-sv" id="mem-pairs">0</div><div class="mem-sl">Pares ✓</div></div><div class="mem-stat"><div class="mem-sv" id="mem-time">0s</div><div class="mem-sl">Tempo</div></div></div><div class="mem-status" id="mem-st">Encontre todos os pares! 🃏</div><div class="mem-grid" id="mem-grid"></div><button class="btnr" onclick="Memoria.init()">🔄 Novo Jogo</button></div></div></div>
+            
+            <div class="gview" id="gv-quiz"><div class="gv-header"><button class="gv-back" onclick="UI.closeGame()">← Voltar</button><span class="gv-title">💝 Quiz do Amor</span></div><div class="card"><div class="cbody"><div class="qz-prog"><div class="qz-progbar" id="qzpb" style="width:0%"></div></div><div class="qz-score-row"><div class="qzs"><div class="qzsv" id="qzsp">0</div><div class="qzsl">👑 Princesa</div></div><div class="qzs"><div class="qzsv" id="qzst">0</div><div class="qzsl">🐢 Tartaruga</div></div></div><div class="qz-q" id="qzq">Pronto para o Quiz do Amor?</div><div class="qz-opts" id="qzopts"><button class="qzopt" onclick="Quiz.ans(0)">...</button><button class="qzopt" onclick="Quiz.ans(1)">...</button><button class="qzopt" onclick="Quiz.ans(2)">...</button><button class="qzopt" onclick="Quiz.ans(3)">...</button></div><button class="btnr" onclick="Quiz.init()">🔄 Reiniciar Quiz</button></div></div></div>
+            
+            <div class="gview" id="gv-ns"><div class="gv-header"><button class="gv-back" onclick="UI.closeGame()">← Voltar</button><span class="gv-title">🔢 Número Secreto</span></div><div class="card"><div class="cbody"><div class="ns-wrap"><div style="font-size:.82rem;font-weight:700;color:var(--sub);margin-bottom:8px;">Adivinhe o número de 1 a 100</div><div class="ns-display" id="nsd">?</div><div class="ns-hint" id="nsh">Faça seu primeiro palpite!</div><div class="ns-tries" id="nstries"></div><div class="ns-keypad"><button class="nsk" onclick="NS.k('1')">1</button><button class="nsk" onclick="NS.k('2')">2</button><button class="nsk" onclick="NS.k('3')">3</button><button class="nsk" onclick="NS.k('4')">4</button><button class="nsk" onclick="NS.k('5')">5</button><button class="nsk" onclick="NS.k('6')">6</button><button class="nsk" onclick="NS.k('7')">7</button><button class="nsk" onclick="NS.k('8')">8</button><button class="nsk" onclick="NS.k('9')">9</button><button class="nsk del" onclick="NS.k('del')">⌫</button><button class="nsk" onclick="NS.k('0')">0</button><button class="nsk go" onclick="NS.k('go')">OK</button></div></div><button class="btnr" onclick="NS.init()">🔄 Novo Número</button></div></div></div>
+            
+            <div class="gview" id="gv-ppt"><div class="gv-header"><button class="gv-back" onclick="UI.closeGame()">← Voltar</button><span class="gv-title">✊ Pedra Papel Tesoura</span></div><div class="card"><div class="cbody"><div class="ppt-score-row"><div class="ppts"><div class="pptsv" id="pptp">0</div><div class="pptsl">👑 Princesa</div></div><div class="ppts"><div class="pptsv" id="pptt">0</div><div class="pptsl">🐢 Tartaruga</div></div><div class="ppts"><div class="pptsv" id="pptd">0</div><div class="pptsl">🤝 Empate</div></div></div><div class="rounds" id="ppt-rounds"></div><div class="ppt-arena"><div class="ppt-choice" id="pptme">❓</div><div class="ppt-vs">VS</div><div class="ppt-choice" id="pptpeer">❓</div></div><div class="ppt-result" id="pptres"></div><div class="ppt-btns"><button class="pptb" onclick="PPT.play('✊')">✊</button><button class="pptb" onclick="PPT.play('✋')">✋</button><button class="pptb" onclick="PPT.play('✌️')">✌️</button></div><div class="ppt-status" id="pptst">Escolha sua jogada!</div><button class="btnr" onclick="PPT.init()">🔄 Reiniciar (Melhor de 5)</button></div></div></div>
+        </div>
+
+        <div class="page" id="page-mood">
+            <div class="slbl">Como você está agora?</div>
+            <div class="card"><div class="cbody">
+                <div class="mood-grid">
+                    <button class="moodbtn" onclick="Mood.pick(this,'😍','Apaixonado')"><span>😍</span><span class="ml">Apaixonado</span></button><button class="moodbtn" onclick="Mood.pick(this,'😊','Feliz')"><span>😊</span><span class="ml">Feliz</span></button><button class="moodbtn" onclick="Mood.pick(this,'😴','Cansado')"><span>😴</span><span class="ml">Cansado</span></button><button class="moodbtn" onclick="Mood.pick(this,'😢','Saudade')"><span>😢</span><span class="ml">Saudade</span></button><button class="moodbtn" onclick="Mood.pick(this,'🤩','Animado')"><span>🤩</span><span class="ml">Animado</span></button><button class="moodbtn" onclick="Mood.pick(this,'😤','Bravo')"><span>😤</span><span class="ml">Bravo</span></button><button class="moodbtn" onclick="Mood.pick(this,'🥺','Carente')"><span>🥺</span><span class="ml">Carente</span></button><button class="moodbtn" onclick="Mood.pick(this,'🤒','Doente')"><span>🤒</span><span class="ml">Doente</span></button>
+                </div>
+                <div id="mnr" style="display:none;margin-bottom:10px;"><input type="text" id="mnote" placeholder="Uma mensagem junto? (opcional)" maxlength="80"></div>
+                <button class="btnp" id="msend" style="display:none;width:100%;height:46px;border-radius:13px;" onclick="Mood.confirm()">Enviar Humor 💌</button>
+            </div></div>
+            <div class="slbl">Histórico</div>
+            <div class="card"><div id="mhist"><div class="empt"><span class="ei">🌈</span>Nenhum humor ainda</div></div></div>
+        </div>
+
+        <div class="page" id="page-score">
+            <div class="schero">
+                <h2>🏆 PLACAR GERAL</h2>
+                <div class="vsr">
+                    <div class="vspl"><div class="vsps">👑</div><div class="vspn">PRINCESA</div><div class="vspp" id="tot-p">0</div></div>
+                    <div class="vssep">VS</div>
+                    <div class="vspl"><div class="vsps">🐢</div><div class="vspn">TARTARUGA</div><div class="vspp" id="tot-t">0</div></div>
+                </div>
+            </div>
+            <div class="slbl">Estatísticas</div>
+            <div class="stgrid" style="margin-bottom:12px;">
+                <div class="stcard"><div class="sti">🎯</div><div class="stv" id="st-v">0</div><div class="stl">Velha Jogadas</div></div>
+                <div class="stcard"><div class="sti">🐍</div><div class="stv" id="st-s">0</div><div class="stl">Recorde Snake</div></div>
+                <div class="stcard"><div class="sti">🃏</div><div class="stv" id="st-m">0</div><div class="stl">Mem. Concluídas</div></div>
+                <div class="stcard"><div class="sti">💝</div><div class="stv" id="st-q">0</div><div class="stl">Quiz Acertos</div></div>
+                <div class="stcard"><div class="sti">💬</div><div class="stv" id="st-c">0</div><div class="stl">Mensagens</div></div>
+                <div class="stcard"><div class="sti">❤️</div><div class="stv" id="st-r">0</div><div class="stl">Reações</div></div>
+            </div>
+            <div class="slbl">Histórico de Partidas</div>
+            <div class="card"><div id="mhist2"><div class="empt"><span class="ei">🎮</span>Nenhuma partida ainda</div></div></div>
+        </div>
+    </div>
+
+    <div id="cmod">
+        <div class="csh">
+            <div class="sha"></div>
+            <div class="stit">🔗 Conectar ao Amor</div>
+            <div class="idr" onclick="UI.copyId()">
+                <div><div class="idlbl">SEU CÓDIGO</div><div class="idval" id="myid">---</div></div>
+                <div style="font-size:1.2rem;">📋</div>
+            </div>
+            <p style="font-size:.78rem;color:var(--sub);font-weight:700;margin:0 0 10px;">Cole o código da outra pessoa:</p>
+            <div class="inrow">
+                <input type="text" id="tid" placeholder="Código do amor...">
+                <button class="btnp" onclick="App.connectPeer()">LINK ❤️</button>
+            </div>
+            <button onclick="App.closeC()" style="width:100%;margin-top:10px;padding:11px;border-radius:13px;border:none;background:none;font-family:'Nunito',sans-serif;color:var(--sub);font-weight:700;font-size:.88rem;cursor:pointer;">Fechar</button>
+        </div>
+    </div>
+
+    <div class="toast" id="toast"></div>
+
+    <script src="js/globals.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/chat.js"></script>
+    
+    <script src="js/games/velha.js"></script>
+    <script src="js/games/snake.js"></script>
+    <script src="js/games/memoria.js"></script>
+    <script src="js/games/quiz.js"></script>
+    <script src="js/games/numeroSecreto.js"></script>
+    <script src="js/games/ppt.js"></script>
+    <script src="js/games/lousa.js"></script>
+    <script src="js/games/forca.js"></script>
+    <script src="js/games/clickwar.js"></script>
+    <script src="js/games/sync.js"></script>
+    
+    <script src="js/extras.js"></script>
+
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('./sw.js')
+                    .then(reg => console.log('Love Hub PWA Instalável Pronto!'))
+                    .catch(err => console.log('Erro no Service Worker: ', err));
+            });
+        }
+    </script>
+
+</body>
+</html>
